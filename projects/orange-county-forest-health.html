@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forest health near new development in Orange County | Esther Zhu</title>
+<meta name="description" content="Earth Engine analysis of forest greenness near new development in Orange County, North Carolina, with an interactive app and a public comment on the county land use plan.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Esther Zhu</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../assets/Esther-Zhu-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="mailto:etzhu8@gmail.com">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <div class="study-head">
+    <h1>Forest health near new development in Orange County</h1>
+    <p class="standfirst">My partner and I compared the change in forest greenness near new development with forest elsewhere in Orange County. We built an Earth Engine app from the analysis and used the results in a public comment on the county’s 2050 land use plan.</p>
+  </div>
+  <div class="study">
+    <dl class="facts">
+      <dt>Dates</dt><dd>August to December 2026</dd><dt>Role</dt><dd>Analyst, with a partner</dd><dt>Place</dt><dd>Orange County, North Carolina</dd><dt>Tools</dt><dd>Google Earth Engine (JavaScript)</dd><dt>Data</dt><dd>Dynamic World land cover; Sentinel-2 surface reflectance with Cloud Score+</dd><dt>Code</dt><dd><a href="https://code.earthengine.google.com/38be01b87cc98db23f77ace27fe24215" target="_blank" rel="noopener">Earth Engine script</a></dd>
+    </dl>
+    <div class="prose">
+      <h2>The question</h2>
+      <p>New development can affect nearby forest through clearing, fragmentation, and changes in water and heat. We tested whether forest next to new development in Orange County changed in greenness differently from forest elsewhere in the county.</p>
+
+      <h2>How it works</h2>
+      <ol>
+        <li>Mapped where land became built between 2016 and 2021 by comparing the most common Dynamic World land cover class in each pixel across two winters.</li>
+        <li>Buffered that new development by 250 meters. Forest inside the buffer is the “near development” group, and all other forest in the county is the control group.</li>
+        <li>Calculated the Enhanced Vegetation Index (EVI), a measure of how green and dense vegetation is, from cloud-masked Sentinel-2 imagery for spring 2021 and spring 2026.</li>
+        <li>Subtracted the 2021 values from the 2026 values and compared the average change between the two groups.</li>
+      </ol>
+
+      <h2>The interactive app</h2>
+      <p>My partner and I turned the analysis into an Earth Engine app. Two linked maps pan and zoom together, one for each group. A chart compares the groups’ average change in EVI, and selecting any point charts its EVI in 2021 and 2026.</p>
+      <figure>
+        <a href="../assets/img/orange-county/app.jpg"><img src="../assets/img/orange-county/app.jpg" alt="Screenshot of the Earth Engine app: two linked maps of forest greenness change, near new development on the left and all other forest on the right, with a bar chart of mean change in EVI by group" loading="lazy"></a>
+        <figcaption>The side-by-side maps and group comparison in the Earth Engine app. Select the image to view it at full size.</figcaption>
+      </figure>
+      <p>A link to the live app will be added soon.</p>
+
+      <h2>What I found</h2>
+      <p>Forest within 250 meters of new development gained 0.111 in EVI between spring 2021 and spring 2026. All other forest gained 0.134. The difference is -0.023, so both groups gained greenness, and forest near new development gained slightly less than the control forest.</p>
+
+      <h2>Limitations</h2>
+      <p>This is a comparison of two groups, not an experiment, so the result shows an association rather than a cause. Dynamic World does not separate types of forest or types of development, which could affect the EVI values. Five years may be too short a period to capture large changes in forest health. The analysis also compares average EVI for each group, which can hide smaller local differences.</p>
+
+      <h2>The public comment</h2>
+      <p>My partner and I submitted a public comment to the Orange County Planning and Inspections team on the Land Use Plan 2050, which will guide growth and conservation in the county through 2050. The plan is the basis for budgeting decisions, zoning ordinance updates, and infrastructure investments, and the county was still accepting feedback before it passes.</p>
+      <p>The comment reported our finding: forest within 250 meters of new development gained greenness between 2021 and 2026, slightly less than other forest, and we found no sign of a significant decline in forest health around new development. Based on that, we recommended that the county continue to monitor newly developed areas and keep enforcing existing environmental regulations, such as erosion and sediment control and air and waste pollution management. We also described the limitations above so staff could judge how far the result can be used.</p>
+      <p>This matters because a county planning team can use the comment and the app as evidence during plan review. The app gives staff a repeatable baseline they can update as new imagery becomes available, and the method can be applied to other counties.</p>
+    </div>
+  </div>
+</div>
+<div class="next-project">
+  <div class="wrap">
+    <p>Next project</p>
+    <a href="hospital-access-michigan.html">Hospital access in Michigan</a>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Esther Zhu, <a href="mailto:etzhu8@gmail.com">etzhu8@gmail.com</a></p>
+    <p>Built with HTML, CSS, and Leaflet.</p>
+    <p><a href="https://www.linkedin.com/in/estherzhugis/" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</footer>
+<script src="../assets/js/lightbox.js"></script>
+</body>
+</html>

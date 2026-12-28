@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forty years of urban growth in Inner Mongolia | Esther Zhu</title>
+<meta name="description" content="Research paper measuring 40 years of impervious surface growth in Hohhot, Baotou, and Chifeng, Inner Mongolia, using Google Earth Engine.">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Esther Zhu</a>
+    <nav class="nav" aria-label="Main">
+      <ul>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../assets/Esther-Zhu-Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+        <li><a href="mailto:etzhu8@gmail.com">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="wrap">
+  <div class="study-head">
+    <h1>Forty years of urban growth in Inner Mongolia</h1>
+    <p class="standfirst">I investigated whether Baotou, home to the world’s largest rare earth mine, grew faster than Hohhot and Chifeng by measuring impervious surface in all three cities from 1985 to 2025.</p>
+  </div>
+  <div class="study">
+    <dl class="facts">
+      <dt>Dates</dt><dd>August to December 2026</dd><dt>Role</dt><dd>Author and analyst</dd><dt>Place</dt><dd>Inner Mongolia, China</dd><dt>Tools</dt><dd>Google Earth Engine, Python, QGIS</dd><dt>Data</dt><dd>China Land Cover Dataset (30 m, Landsat-derived); SRTM elevation</dd><dt>Read more</dt><dd><a href="../assets/papers/inner-mongolia-urban-growth.pdf" target="_blank" rel="noopener">Full paper (PDF)</a></dd>
+    </dl>
+    <div class="prose">
+      <h2>The question</h2>
+      <p>Baotou is home to the world’s largest rare earth mine. I tested whether that industry made Baotou grow faster than other cities in Inner Mongolia, comparing it with Hohhot and Chifeng, the region’s most and third most populous cities.</p>
+
+      <h2>How I measured growth</h2>
+      <p>Paved and built surfaces such as roofs, roads, and parking lots block water, which makes them a clear marker of urban land. I tracked that “impervious” surface over time in Google Earth Engine.</p>
+      <ol>
+        <li>Uploaded 37 years of the 30-meter China Land Cover Dataset (1985 to 2025, with 1986 to 1989 missing) to Earth Engine as an image collection and kept only the impervious class.</li>
+        <li>Defined each city’s urban core from the 2025 impervious pixels, smoothing gaps with morphological closing and filtering out small, separate settlements.</li>
+        <li>Counted impervious pixels inside each core for every year and converted them to square kilometers.</li>
+        <li>Calculated growth two ways in Python: total change in square kilometers, and relative impervious area, which is each year’s area as a percentage of the city’s 1985 area.</li>
+        <li>Mapped growth in ten-year steps in QGIS, and used SRTM elevation data to see where growth happened relative to the terrain.</li>
+      </ol>
+      <p>I tested NDVI and NDBI first, but both were frequently inaccurate in this arid landscape, where sparse vegetation and bare soil confuse spectral indices. A pre-classified land cover product gave consistent categories across all 37 years.</p>
+
+      <h2>What I found</h2>
+      <p>Baotou added the most impervious area, 328.44 square kilometers, but its relative growth was the smallest of the three. Chifeng started smallest and grew the most in relative terms, to nearly five times its 1985 footprint. The hypothesis was not supported.</p>
+
+      <table class="data-table">
+        <caption>Impervious surface in each city’s urban core.</caption>
+        <thead><tr><th scope="col">City</th><th scope="col">1985 (km&sup2;)</th><th scope="col">2025 (km&sup2;)</th><th scope="col">2025 as % of 1985</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hohhot</th><td>78.80</td><td>291.38</td><td>369.78</td></tr>
+          <tr><th scope="row">Baotou</th><td>125.92</td><td>454.36</td><td>360.82</td></tr>
+          <tr><th scope="row">Chifeng</th><td>47.81</td><td>228.37</td><td>477.64</td></tr>
+        </tbody>
+      </table>
+
+      <h3 style="font-size:1.4rem;margin:2rem 0 0.5rem">Compare the cities on a map</h3>
+      <figure>
+        <div class="neatline"><div class="map" id="city-map" aria-label="Map of the three cities with circles sized by impervious area"></div></div>
+        <div class="segmented" role="group" aria-label="Year shown on the map">
+          <button type="button" data-year="2025" aria-pressed="true">2025</button>
+          <button type="button" data-year="1985" aria-pressed="false">1985</button>
+        </div>
+        <figcaption><span id="city-map-status" aria-live="polite">Circle area shows impervious surface in 2025.</span> Select a circle for the numbers.</figcaption>
+      </figure>
+
+      <p>The timing differed as much as the totals. Baotou grew steadily until about 2010 and then slowed. Hohhot accelerated between 2007 and 2013. Chifeng surged in the mid-1990s and again after about 2005, and by 2011 it had passed both of the others in relative terms.</p>
+      <figure>
+        <img src="../assets/img/inner-mongolia/relative-impervious-growth.png" width="646" height="529" alt="Line chart of relative impervious area from 1985 to 2025 for Hohhot, Baotou, and Chifeng. Chifeng rises fastest, to about 478 percent." loading="lazy" style="max-width:560px">
+        <figcaption>Each city’s impervious area as a percentage of its 1985 area.</figcaption>
+      </figure>
+
+      <p>Terrain shaped where each city could grow. Hohhot and Baotou both expanded away from the Yin Mountains to their north, and Baotou grew mostly by filling in between four separate neighborhoods that merged into one city between 1995 and 2005. Chifeng spread west and southwest into valleys.</p>
+      <figure>
+        <img src="../assets/img/inner-mongolia/hohhot-impervious.jpg" width="958" height="678" alt="Map of impervious surface in Hohhot from 1985 to 2025 in ten-year steps, over shaded terrain" loading="lazy">
+        <figcaption>Hohhot, 1985 to 2025, in ten-year steps. Growth wraps around the original core and stops short of the mountains.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/inner-mongolia/baotou-impervious.jpg" width="959" height="679" alt="Map of impervious surface in Baotou from 1985 to 2025 in ten-year steps" loading="lazy">
+        <figcaption>Baotou, 1985 to 2025. The four original neighborhoods are joined by growth between 1995 and 2005.</figcaption>
+      </figure>
+      <figure>
+        <img src="../assets/img/inner-mongolia/chifeng-impervious.jpg" width="950" height="672" alt="Map of impervious surface in Chifeng from 1985 to 2025 in ten-year steps" loading="lazy">
+        <figcaption>Chifeng, 1985 to 2025. Rings of growth spread outward, mostly into valleys to the west.</figcaption>
+      </figure>
+
+      <h2>Limitations</h2>
+      <p>Because relative growth depends on a city’s starting size, Chifeng’s high figure partly reflects how small it was in 1985. The data also cannot show whether the rare earth industry influenced Baotou’s growth. Much of that growth may have happened before 1985, since the industry began in the late 1950s.</p>
+      <p>The study measures outward expansion only. Population density or nighttime light data could capture vertical growth, and that is where I would go next.</p>
+    </div>
+  </div>
+</div>
+<div class="next-project">
+  <div class="wrap">
+    <p>Next project</p>
+    <a href="missing-links.html">Missing Links in Chapel Hill and Carrboro</a>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Esther Zhu, <a href="mailto:etzhu8@gmail.com">etzhu8@gmail.com</a></p>
+    <p>Built with HTML, CSS, and Leaflet.</p>
+    <p><a href="https://www.linkedin.com/in/estherzhugis/" target="_blank" rel="noopener">LinkedIn</a></p>
+  </div>
+</footer>
+<script src="../assets/vendor/leaflet/leaflet.js"></script>
+<script src="../assets/js/inner-mongolia-map.js"></script>
+<script src="../assets/js/lightbox.js"></script>
+</body>
+</html>

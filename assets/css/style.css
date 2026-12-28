@@ -1,0 +1,216 @@
+/* ==========================================================================
+   Esther Zhu portfolio: styles
+   Reading order: 1 fonts, 2 design tokens, 3 base, 4 layout pieces,
+   5 home page, 6 project pages, 7 about page, 8 maps, 9 small screens.
+   ========================================================================== */
+
+/* 1. Fonts (files live in assets/fonts, so nothing loads from other sites) */
+@font-face { font-family: "EB Garamond"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../fonts/eb-garamond-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 400; font-style: italic; font-display: swap;
+  src: url("../fonts/eb-garamond-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("../fonts/eb-garamond-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "EB Garamond"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("../fonts/eb-garamond-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../fonts/instrument-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 500; font-style: normal; font-display: swap;
+  src: url("../fonts/instrument-sans-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Instrument Sans"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("../fonts/instrument-sans-latin-600-normal.woff2") format("woff2"); }
+
+/* 2. Design tokens: change a color or font here and it changes everywhere */
+:root {
+  --paper:  #F8F9F7;   /* page background: cool chart white */
+  --ink:    #15231F;   /* text and map frames: deep green-black */
+  --muted:  #56635F;   /* secondary text */
+  --rule:   #D3D9D4;   /* hairlines */
+  --tint:   #EBEFEC;   /* image placeholders, map background */
+  --lapis:  #1E4F8F;   /* links and focus rings */
+  --ochre:  #BF6F24;   /* map markers only: the one warm color */
+  --serif:  "EB Garamond", Garamond, "Times New Roman", serif;
+  --sans:   "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --gutter: 1.5rem;
+}
+
+/* 3. Base */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--sans);
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--lapis); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--lapis); outline-offset: 3px; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0; }
+h1 { font-size: clamp(2.2rem, 3.8vw, 3.1rem); line-height: 1.06; letter-spacing: -0.012em; }
+h2 { font-size: clamp(1.7rem, 2.6vw, 2.2rem); line-height: 1.15; }
+p { margin: 0 0 1rem; }
+.skip-link { position: absolute; left: 1rem; top: -4rem; background: var(--ink); color: var(--paper);
+  padding: 0.6rem 1rem; z-index: 10; }
+.skip-link:focus { top: 1rem; }
+
+/* 4. Layout pieces shared by every page */
+.wrap { width: min(100% - 2 * var(--gutter), 1180px); margin-inline: auto; }
+
+.site-header { border-bottom: 1px solid var(--rule); }
+.site-header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between;
+  align-items: baseline; gap: 0.5rem 2rem; padding-block: 1.25rem; }
+.brand { font: 500 1.6rem/1 var(--serif); color: var(--ink); text-decoration: none; }
+.nav ul { display: flex; gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+.nav a { color: var(--ink); text-decoration: none; padding-block: 0.25rem;
+  border-bottom: 1px solid transparent; }
+.nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--ink); }
+
+.button { display: inline-block; background: var(--ink); color: var(--paper); padding: 0.7rem 1.3rem;
+  border-radius: 2px; text-decoration: none; font-weight: 500; }
+.button:hover { background: var(--lapis); }
+
+.section { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--rule); }
+.section-head { margin-bottom: 1.75rem; }
+
+.site-footer { border-top: 1px solid var(--rule); padding-block: 2rem 3rem; color: var(--muted);
+  font-size: 0.95rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; }
+.site-footer p { margin: 0; }
+
+/* Notes to myself on unfinished pages: search the project for "TODO", then delete them */
+.todo { border: 1px dashed #B58A1F; background: #FFF8DD; padding: 0.7rem 0.9rem; font-size: 0.92rem;
+  border-radius: 2px; margin: 1.25rem 0; max-width: 42rem; }
+
+/* 5. Home page */
+.hero { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.hero h1 { margin-bottom: 1.25rem; }
+.lede { font-size: 1.125rem; max-width: 34rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 1.75rem; }
+
+/* The double border mimics the neatline on a printed map sheet */
+.neatline { border: 1px solid var(--ink); padding: 6px; margin: 0; background: var(--paper); }
+.neatline .map { border: 1px solid var(--ink); background: var(--tint);
+  height: clamp(340px, 46vw, 540px); }
+.map-caption { font: italic 400 0.95rem/1.5 var(--serif); color: var(--muted); margin-top: 0.6rem; }
+
+.index { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.index li { border-bottom: 1px solid var(--rule); }
+.entry { display: grid; grid-template-columns: 200px minmax(0, 1fr) 210px; gap: 1.5rem 2rem;
+  padding: 1.5rem 0; color: inherit; text-decoration: none; align-items: start; }
+.entry h3 { font-size: 1.65rem; line-height: 1.15; margin-bottom: 0.4rem; }
+.entry:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.entry p { margin: 0; color: var(--muted); max-width: 36rem; }
+.entry .meta { font-size: 0.9rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.entry .meta span { display: block; }
+
+.thumb { aspect-ratio: 4 / 3; background: var(--tint); border: 1px solid var(--rule); overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; }
+/* Grid lines stand in for a map until a real image is added */
+.placeholder { display: grid; place-items: center; padding: 0.5rem; text-align: center;
+  color: var(--muted); font-size: 0.8rem;
+  background:
+    linear-gradient(var(--rule) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, var(--rule) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--tint); }
+
+.contact { font: 500 clamp(1.6rem, 3vw, 2.2rem)/1.2 var(--serif); }
+
+/* 6. Project pages */
+.study-head { padding-block: clamp(2.5rem, 5vw, 4rem) 2.25rem; }
+.study-head h1 { max-width: 22ch; margin-bottom: 1.25rem; }
+.standfirst { font: 400 clamp(1.2rem, 1.8vw, 1.4rem)/1.5 var(--serif); max-width: 40rem; margin: 0; }
+.study { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: clamp(2rem, 4vw, 3.5rem);
+  padding-block: 2.25rem 4rem; border-top: 1px solid var(--rule); }
+.facts { position: sticky; top: 1.5rem; align-self: start; font-size: 0.95rem; margin: 0; }
+.facts dt { font-weight: 600; margin-top: 1rem; }
+.facts dt:first-child { margin-top: 0; }
+.facts dd { margin: 0.15rem 0 0; color: var(--muted); }
+.prose h2 { margin: 3rem 0 0.9rem; }
+.prose h2:first-child { margin-top: 0; }
+.prose p, .prose ol, .prose ul { max-width: 40rem; }
+.prose ol, .prose ul { padding-left: 1.25rem; margin: 0 0 1rem; }
+.prose li { margin-bottom: 0.6rem; padding-left: 0.25rem; }
+.prose figure { margin: 2rem 0; }
+.prose figcaption { font: italic 400 0.95rem/1.5 var(--serif); color: var(--muted); margin-top: 0.55rem; max-width: 40rem; }
+.prose figure img { border: 1px solid var(--rule); }
+.prose figure .placeholder { aspect-ratio: 16 / 10; border: 1px solid var(--rule); }
+
+.data-table { border-collapse: collapse; width: 100%; max-width: 40rem; margin: 1.5rem 0;
+  font-variant-numeric: tabular-nums; font-size: 0.97rem; }
+.data-table caption { text-align: left; font: italic 400 0.95rem/1.5 var(--serif); color: var(--muted);
+  padding-bottom: 0.5rem; }
+.data-table th, .data-table td { padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--rule); text-align: right; }
+.data-table th:first-child, .data-table td:first-child { text-align: left; }
+.data-table thead th { border-bottom: 1px solid var(--ink); font-weight: 600; vertical-align: bottom; }
+
+.next-project { border-top: 1px solid var(--rule); padding-block: 2rem 3rem; }
+.next-project p { margin: 0 0 0.25rem; color: var(--muted); }
+.next-project a { font: 500 1.7rem/1.2 var(--serif); color: var(--ink); }
+
+/* Two figures side by side (stacks on small screens) */
+.fig-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; align-items: start; margin: 2rem 0; max-width: 46rem; }
+.fig-pair figure { margin: 0; }
+.prose figure a { display: block; }
+
+/* 7. About page */
+.about-block { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 8fr); gap: 1.5rem clamp(2rem, 4vw, 3.5rem);
+  padding-block: 2.5rem; border-top: 1px solid var(--rule); }
+.about-block p, .about-block dl { max-width: 40rem; }
+.rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+.rows li { display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 0.25rem 2rem;
+  padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+.rows h3 { font-size: 1.35rem; line-height: 1.2; }
+.rows .org { margin: 0.1rem 0 0.35rem; color: var(--muted); }
+.rows .desc { margin: 0; max-width: 38rem; }
+.rows .when { margin: 0; color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+.skills { margin: 0; }
+.skills dt { font-weight: 600; margin-top: 0.9rem; }
+.skills dt:first-child { margin-top: 0; }
+.skills dd { margin: 0.1rem 0 0; }
+
+/* 8. Maps (Leaflet draws the map; these rules style our parts) */
+.leaflet-container { font-family: var(--sans); background: var(--tint); }
+.pin { width: 18px; height: 18px; border-radius: 50%; background: var(--ochre);
+  border: 2px solid #fff; box-shadow: 0 0 0 1px var(--ink); }
+.leaflet-popup-content { margin: 0.9rem 1.1rem; }
+.leaflet-popup-content h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+.leaflet-popup-content ul { margin: 0; padding-left: 1rem; }
+.leaflet-tooltip.city-label { background: transparent; border: 0; box-shadow: none;
+  font: 500 1rem/1 var(--serif); color: var(--ink); text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper); }
+.leaflet-tooltip-right.city-label::before, .leaflet-tooltip-left.city-label::before { display: none; }
+.segmented { display: inline-flex; border: 1px solid var(--ink); border-radius: 2px; margin-top: 0.9rem; }
+.segmented button { font: 500 0.95rem var(--sans); background: transparent; color: var(--ink);
+  border: 0; padding: 0.45rem 1.1rem; cursor: pointer; }
+.segmented button + button { border-left: 1px solid var(--ink); }
+.segmented button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+/* 9. Small screens */
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .entry { grid-template-columns: 160px minmax(0, 1fr); }
+  .entry .meta { grid-column: 2; }
+}
+@media (max-width: 720px) {
+  .study, .about-block { grid-template-columns: minmax(0, 1fr); }
+  .facts { position: static; }
+  .entry { grid-template-columns: minmax(0, 1fr); }
+  .entry .meta { grid-column: auto; }
+  .thumb { aspect-ratio: 16 / 9; }
+  .rows li { grid-template-columns: minmax(0, 1fr); }
+  .fig-pair { grid-template-columns: minmax(0, 1fr); }
+  .rows .when { text-align: left; }
+  .nav ul { gap: 1.25rem; }
+}
+.status { margin: 1.25rem 0 0; max-width: 36rem; font-size: 1rem; }
+
+.more { margin-top: 2rem; max-width: 40rem; }
+
+/* Lightbox pop-up for full-size images */
+.lightbox { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 96vh; overflow: visible; }
+.lightbox::backdrop { background: rgba(10, 16, 14, 0.78); }
+.lightbox-img { display: block; max-width: 92vw; max-height: 82vh; margin: 0 auto; background: #fff; }
+.lightbox-caption { color: #fff; font-size: 0.9rem; max-width: 60rem; margin: 0.75rem auto 0; text-align: center; }
+.lightbox-close { position: absolute; top: -0.5rem; right: -0.5rem; z-index: 1; width: 2.5rem; height: 2.5rem; border: 0; border-radius: 50%; background: #fff; color: #15231F; font-size: 1.75rem; line-height: 1; cursor: pointer; box-shadow: 0 1px 6px rgba(0,0,0,.4); }
+.lightbox-close:focus-visible { outline: 3px solid #BF6F24; outline-offset: 2px; }
