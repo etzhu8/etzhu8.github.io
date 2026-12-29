@@ -37,20 +37,20 @@
     </dl>
     <div class="prose">
       <h2>The question</h2>
-      <p>Baotou is home to the world’s largest rare earth mine. I tested whether that industry made Baotou grow faster than other cities in Inner Mongolia, comparing it with Hohhot and Chifeng, the region’s most and third most populous cities.</p>
+      <p>Baotou is home to the world’s largest rare earth mine. I am interested in whether its industrialization made Baotou grow faster than other cities in Inner Mongolia. I compared it with Hohhot and Chifeng, the region’s most and third most populous cities.</p>
 
-      <h2>How I measured growth</h2>
-      <p>Paved and built surfaces such as roofs, roads, and parking lots block water, which makes them a clear marker of urban land. I tracked that “impervious” surface over time in Google Earth Engine.</p>
+      <h2>Measuring growth</h2>
+      <p>Impervious surfaces like roofs, roads, and parking lots block water, are good markers of urban land. I tracked that impervious surface over time in Google Earth Engine.</p>
       <ol>
-        <li>Uploaded 37 years of the 30-meter China Land Cover Dataset (1985 to 2025, with 1986 to 1989 missing) to Earth Engine as an image collection and kept only the impervious class.</li>
+        <li>Uploaded 37 years of the 30-meter China Land Cover Dataset (1985 to 2025, data for 1986 to 1989 was unavailable) to Earth Engine as an image collection and kept only the impervious class.</li>
         <li>Defined each city’s urban core from the 2025 impervious pixels, smoothing gaps with morphological closing and filtering out small, separate settlements.</li>
         <li>Counted impervious pixels inside each core for every year and converted them to square kilometers.</li>
-        <li>Calculated growth two ways in Python: total change in square kilometers, and relative impervious area, which is each year’s area as a percentage of the city’s 1985 area.</li>
+        <li>Calculated growth two ways in Python: total change in square kilometers and relative impervious area, which is each year’s area as a percentage of the city’s 1985 area.</li>
         <li>Mapped growth in ten-year steps in QGIS, and used SRTM elevation data to see where growth happened relative to the terrain.</li>
       </ol>
-      <p>I tested NDVI and NDBI first, but both were frequently inaccurate in this arid landscape, where sparse vegetation and bare soil confuse spectral indices. A pre-classified land cover product gave consistent categories across all 37 years.</p>
+      <p>I tested Normalized Difference Vegetation Index (NDVI) and Normalized Difference Built Index (NDBI) first, but both were frequently inaccurate in this arid landscape, where sparse vegetation and bare soil can confuse spectral indices. A pre-classified land cover product gave consistent categories across all 37 years.</p>
 
-      <h2>What I found</h2>
+      <h2>Findings</h2>
       <p>Baotou added the most impervious area, 328.44 square kilometers, but its relative growth was the smallest of the three. Chifeng started smallest and grew the most in relative terms, to nearly five times its 1985 footprint. The hypothesis was not supported.</p>
 
       <table class="data-table">
@@ -73,13 +73,13 @@
         <figcaption><span id="city-map-status" aria-live="polite">Circle area shows impervious surface in 2025.</span> Select a circle for the numbers.</figcaption>
       </figure>
 
-      <p>The timing differed as much as the totals. Baotou grew steadily until about 2010 and then slowed. Hohhot accelerated between 2007 and 2013. Chifeng surged in the mid-1990s and again after about 2005, and by 2011 it had passed both of the others in relative terms.</p>
+      <p>Timing of growth differed in all three cities. Baotou grew steadily until about 2010 and then slowed. Hohhot accelerated between 2007 and 2013. Chifeng surged in the mid-1990s and again after about 2005, and by 2011 it had passed both of the others in relative terms.</p>
       <figure>
         <img src="../assets/img/inner-mongolia/relative-impervious-growth.png" width="646" height="529" alt="Line chart of relative impervious area from 1985 to 2025 for Hohhot, Baotou, and Chifeng. Chifeng rises fastest, to about 478 percent." loading="lazy" style="max-width:560px">
         <figcaption>Each city’s impervious area as a percentage of its 1985 area.</figcaption>
       </figure>
 
-      <p>Terrain shaped where each city could grow. Hohhot and Baotou both expanded away from the Yin Mountains to their north, and Baotou grew mostly by filling in between four separate neighborhoods that merged into one city between 1995 and 2005. Chifeng spread west and southwest into valleys.</p>
+      <p>Terrain may have shaped where each city grew. Hohhot and Baotou both expanded away from the Yin Mountains to their north, and Baotou grew mostly by filling in between four separate neighborhoods that merged into one city between 1995 and 2005. Chifeng spread west and southwest into valleys.</p>
       <figure>
         <img src="../assets/img/inner-mongolia/hohhot-impervious.jpg" width="958" height="678" alt="Map of impervious surface in Hohhot from 1985 to 2025 in ten-year steps, over shaded terrain" loading="lazy">
         <figcaption>Hohhot, 1985 to 2025, in ten-year steps. Growth wraps around the original core and stops short of the mountains.</figcaption>
@@ -94,8 +94,8 @@
       </figure>
 
       <h2>Limitations</h2>
-      <p>Because relative growth depends on a city’s starting size, Chifeng’s high figure partly reflects how small it was in 1985. The data also cannot show whether the rare earth industry influenced Baotou’s growth. Much of that growth may have happened before 1985, since the industry began in the late 1950s.</p>
-      <p>The study measures outward expansion only. Population density or nighttime light data could capture vertical growth, and that is where I would go next.</p>
+      <p>Because relative growth depends on a city’s starting size, Chifeng’s high figure partly reflects how small it was in 1985. The data also cannot show whether the rare earth industry directly influenced Baotou’s growth. Much of that growth may have happened before 1985, since the industry began in the late 1950s.</p>
+      <p>Additionally, the study measures outward expansion only. Population density or nighttime light data could capture vertical growth, and I would like to examine that next.</p>
     </div>
   </div>
 </div>
