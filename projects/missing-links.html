@@ -28,7 +28,7 @@
 <div class="wrap">
   <div class="study-head">
     <h1>Missing Links in Chapel Hill and Carrboro</h1>
-    <p class="standfirst">I measured sidewalk and bike lane gaps around every bus stop in Chapel Hill and Carrboro. I turned the Chapel Hill results into a poster map that won first place at UNC’s 2026 GIS Day Map Competition.</p>
+    <p class="standfirst">I measured sidewalk and bike lane gaps around every bus stop in Chapel Hill and Carrboro. From results in Chapel Hill, I created a poster map that won first place at UNC’s 2026 GIS Day Map Competition.</p>
   </div>
   <div class="study">
     <dl class="facts">
@@ -36,35 +36,26 @@
     </dl>
     <div class="prose">
       <h2>The question</h2>
-      <p>A sidewalk or bike lane helps only if it connects to where people need to go. I identified where the active transportation network in Chapel Hill and Carrboro breaks down around bus stops, and measured how much of each stop’s surroundings is affected.</p>
+      <p>A sidewalk or bike lane helps only if it connects to where people need to go. I identified gaps in the active transportation network in Chapel Hill and Carrboro and measured how much nearby bus stops were affected by these gaps.</p>
 
-      <h2>The map: Missing Links</h2>
-      <p>I turned the Chapel Hill results into a single poster-style map for UNC’s 2026 GIS Day Map Competition. Every transit stop is scored by how much of its quarter-mile walkable area has a sidewalk or bike facility.</p>
+      <h2>Map: Missing Links</h2>
+      <p>I turned the Chapel Hill sidewalk results into a single poster-style map for UNC’s 2026 GIS Day Map Competition. Every transit stop is scored by how much of its quarter-mile walkable area has a sidewalk or bike facility.</p>
       <figure>
         <a href="../assets/img/missing-links/missing-links.jpg"><img src="../assets/img/missing-links/missing-links.jpg" width="2000" height="2727" alt="Poster-style dark map titled Missing Links: Can you walk or bike to the bus in Chapel Hill? Bus stops are colored from red to white by how much of their quarter-mile walkable area has a sidewalk or bike facility. Three zoomed insets show a well-connected downtown, an active route with inactive side streets, and six stops with no connection." loading="lazy"></a>
-        <figcaption>Missing Links, 2026. First place, UNC’s 2026 GIS Day Map Competition, hosted by the Department of Geography and Environment. Select the map to view it at full size.</figcaption>
+        <figcaption>Missing Links, 2026. First place, UNC’s 2026 GIS Day Map Competition, hosted by the Department of Geography and Environment and the University Library Services. Select the map to view it at full size.</figcaption>
       </figure>
-      <p>The analysis finds that 14% of bus stops have less than half of their walkable service area on the active network. Access falls off with distance from downtown. Stops in the downtown core and along Franklin Street have most of their nearby streets on the network. The weakest scores cluster on outer residential routes, where the bus runs on a street with a facility but the side streets leading to it have none.</p>
+      <p>The analysis finds that 14% of bus stops have less than half of their walkable service area on the active network. Access falls off with distance from downtown, and stops in the downtown core and along Franklin Street have most of their nearby streets on the network. The weakest scores cluster on outer residential routes, such as N Lakeshore Dr. where the street itself has sidewalks but the side streets leading to it do not.</p>
       <p>Three insets show the pattern up close: a well-connected downtown (stops reaching 80 to 100% of their walkable area), an active route with inactive side streets, and six stops around Ephesus Church Road with no sidewalk or bike facility leading to them.</p>
 
-      <h3 style="font-size:1.4rem;margin:2rem 0 0.5rem">How each stop is scored</h3>
-      <p>If 6 of the 10 street segments in a stop’s quarter-mile service area are active, the stop scores 60%.</p>
-      <ol>
-        <li>Clipped streets to the Chapel Hill boundary and split them into 10-foot segments.</li>
-        <li>Used the Field Calculator to mark each segment active if it had a sidewalk or bike facility.</li>
-        <li>Created quarter-mile service areas for the transit stops and used a spatial join to attach the street segments inside each one.</li>
-        <li>Calculated each stop’s access percentage with Statistics by Categories.</li>
-      </ol>
-
-      <h2>The analysis behind it</h2>
-      <p>Missing Links grew out of my honors project, which covered both Chapel Hill and Carrboro. There I looked at bike lanes in Chapel Hill and sidewalks in Carrboro separately; for the competition I combined them, so a stop counts as connected if either facility reaches it.</p>
-      <p>I worked in QGIS with street and bus stop data from the Town of Chapel Hill (plus GoTriangle stops from the City of Raleigh). I split streets into 10-foot segments and flagged each as having or lacking a facility, built a 1,300-foot service area around every stop, and calculated each stop’s gap percentage: the share of its surrounding street length with no sidewalk or bike lane.</p>
+      <h2>Analysis</h2>
+      <p>Missing Links grew out of my honors project in GEOG 491 (Principles of GIS), which covered both Chapel Hill and Carrboro. There, I looked at bike lanes in Chapel Hill and sidewalks in Carrboro separately. For the competition, I reworked the analysis with newly available sidewalk data for Chapel Hill.</p>
+      <p>I worked in QGIS with street and bus stop data from the Town of Chapel Hill and GoTriangle stops from the City of Raleigh. I split streets into 10-foot segments and flagged each as having or lacking a facility, built a 1,300-foot service area around every stop, and calculated each stop’s gap percentage as the share of its surrounding street length with no sidewalk or bike lane.</p>
       <figure>
         <a href="../assets/img/active-transportation/fig1-model.jpg"><img src="../assets/img/active-transportation/fig1-model.jpg" width="1359" height="737" alt="Flow chart of the cartographic model: streets are clipped and split, flagged with the field calculator, joined to bus stop service areas, and summarized into a gap percentage" loading="lazy"></a>
-        <figcaption>The cartographic model for the Carrboro sidewalk analysis. The Chapel Hill bike lane analysis follows the same steps.</figcaption>
+        <figcaption>The cartographic model for the Carrboro sidewalk analysis. The Chapel Hill bike lane and sidewalk analyses follows the same steps.</figcaption>
       </figure>
 
-      <h3 style="font-size:1.4rem;margin:2rem 0 0.5rem">What the honors analysis found</h3>
+      <h3 style="font-size:1.4rem;margin:2rem 0 0.5rem">Findings from the Honors Project</h3>
       <p>Each network is on the left, and each bus stop colored by its gap percentage is on the right. Darker red means more of the stop’s service area is missing a facility.</p>
       <div class="fig-pair">
         <figure>
