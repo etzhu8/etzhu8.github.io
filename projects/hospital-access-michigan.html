@@ -36,10 +36,10 @@
     </dl>
     <div class="prose">
       <h2>The question</h2>
-      <p>Straight-line distance understates how far a hospital is. I estimated travel time to hospitals in Michigan, identified where it is longest, and tested how much the results depend on the model’s assumptions.</p>
+      <p>Straight-line distance can understate how far a hospital actually is. In this project, I estimated travel time to hospitals in Michigan, identified where it is longest, and tested how the results changed with different models.</p>
 
-      <h2>Data and method</h2>
-      <p>This project follows the method Michigan’s health department once used to decide where a new hospital qualifies for relaxed approval rules. I built it in QGIS in four steps:</p>
+      <h2>Data and methods</h2>
+      <p>This project follows the method Michigan’s health department once used to decide where a new hospital qualifies for relaxed approval rules. I recreated this method in QGIS:</p>
       <ol>
         <li>Converted a raster of road speed limits into travel speeds, slowing every road by 5 mph to account for stop signs and traffic lights, and then into the minutes needed to cross each cell.</li>
         <li>Used a cost-distance tool (GRASS r.cost) to calculate the travel time from every cell to the nearest hospital with an emergency department.</li>
@@ -49,12 +49,12 @@
       <p>I then reran the analysis three more ways to test how sensitive it was. Modification 1 assigns a census block group’s entire population to an area if any part of the block group touches it. Modification 2 uses posted speed limits without the 5 mph reduction. Modification 3 drops the cost-distance model and uses 18-mile straight-line buffers around hospitals.</p>
       <figure>
         <a href="../assets/img/hospital-access/underserved-areas.jpg"><img src="../assets/img/hospital-access/underserved-areas.jpg" width="936" height="1046" alt="Map of Michigan. Limited access areas in red cover much of the Upper Peninsula and a patch of the northeast Lower Peninsula. Underserved areas in orange are small and scattered. Hospitals are marked with green crosses, densest around Detroit." loading="lazy" style="max-width:560px"></a>
-        <figcaption>Limited access and underserved areas under Modification 2 (posted speed limits). Hospitals are the green crosses.</figcaption>
+        <figcaption>Limited access and underserved areas under Modification 2 (posted speed limits). Green crosses are hostpials.</figcaption>
       </figure>
 
-      <h2>What I found</h2>
-      <p>In the version mapped here, two limited access areas stand out: most of the Upper Peninsula and a large part of the northeast Lower Peninsula. Hospitals cluster densely around Detroit, while the underserved areas elsewhere are small and scattered.</p>
-      <p>The totals depended heavily on the assumptions. Of Michigan’s 10,077,331 residents, counting whole block groups (Modification 1) nearly doubled the population in underserved areas, from 578,094 to 1,071,701. Using posted speed limits (Modification 2) cut it by more than half, to 250,886, and straight-line buffers (Modification 3) cut it by about 70%, to 177,154.</p>
+      <h2>Findings</h2>
+      <p>In the version mapped here, Modification 2, there are two major limited access areas (more than 30 minutes from hospital + at least 40,000 residents): most of the Upper Peninsula and a large part of the northeast Lower Peninsula. Hospitals cluster densely around Detroit, while the underserved areas elsewhere are small and scattered.</p>
+      <p>The totals depended heavily on the model assumptions. Of Michigan’s 10,077,331 residents, counting whole block groups (Modification 1) nearly doubled the population in underserved areas, from 578,094 to 1,071,701. Using posted speed limits (Modification 2) cut it by more than half, to 250,886, and straight-line buffers (Modification 3) cut it by about 70%, to 177,154.</p>
       <table class="data-table">
         <caption>People and areas flagged in each version of the model. Total population: 10,077,331.</caption>
         <thead><tr><th scope="col">Measure</th><th scope="col">Original</th><th scope="col">Mod. 1<br>block groups</th><th scope="col">Mod. 2<br>speed limits</th><th scope="col">Mod. 3<br>buffers</th></tr></thead>
@@ -65,7 +65,7 @@
           <tr><th scope="row">Limited access population</th><td>440,357</td><td>808,434</td><td>139,098</td><td>120,511</td></tr>
         </tbody>
       </table>
-      <p>The number of underserved areas stayed within a narrow range (87 to 103), but the number of people inside them changed about sixfold. When a decision depends on how many people are affected, the modeling choices matter as much as the data.</p>
+      <p>The number of underserved areas stayed within a narrow range (87 to 103), but the number of people inside them changed about sixfold.</p>
     </div>
   </div>
 </div>
