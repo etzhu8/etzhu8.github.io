@@ -28,7 +28,7 @@
 <div class="wrap">
   <div class="study-head">
     <h1>Forest health near new development in Orange County</h1>
-    <p class="standfirst">My partner and I compared the change in forest greenness near new development with forest elsewhere in Orange County. We built an Earth Engine app from the analysis and used the results in a public comment on the county’s 2050 land use plan.</p>
+    <p class="standfirst">A partner and I examined the change in greenness of forests located near new development in Orange County, then compared our results with forests far from new development. We built an Earth Engine app from the analysis and used the results in a public comment on the county’s 2050 land use plan.</p>
   </div>
   <div class="study">
     <dl class="facts">
@@ -40,29 +40,34 @@
 
       <h2>How it works</h2>
       <ol>
-        <li>Mapped where land became built between 2016 and 2021 by comparing the most common Dynamic World land cover class in each pixel across two winters.</li>
+        <li>Found where land became built areas between 2016 and 2021 by comparing the most common Dynamic World land cover class in each pixel.</li>
         <li>Buffered that new development by 250 meters. Forest inside the buffer is the “near development” group, and all other forest in the county is the control group.</li>
         <li>Calculated the Enhanced Vegetation Index (EVI), a measure of how green and dense vegetation is, from cloud-masked Sentinel-2 imagery for spring 2021 and spring 2026.</li>
         <li>Subtracted the 2021 values from the 2026 values and compared the average change between the two groups.</li>
       </ol>
 
-      <h2>The interactive app</h2>
-      <p>My partner and I turned the analysis into an Earth Engine app. Two linked maps pan and zoom together, one for each group. A chart compares the groups’ average change in EVI, and selecting any point charts its EVI in 2021 and 2026.</p>
+      <h2>Interactive app</h2>
+      <p>My partner and I turned the analysis into an Earth Engine app. The map on the left shows near development (treatment) group and the one on the right shows the control group. Red indicates a loss in EVI between 2021 and 2026 and green indicates a gain. A chart compares the groups’ average change in EVI, and selecting any point charts that point's EVI in 2021 and 2026.</p>
       <figure>
         <a href="../assets/img/orange-county/app.jpg"><img src="../assets/img/orange-county/app.jpg" alt="Screenshot of the Earth Engine app: two linked maps of forest greenness change, near new development on the left and all other forest on the right, with a bar chart of mean change in EVI by group" loading="lazy"></a>
         <figcaption>The side-by-side maps and group comparison in the Earth Engine app. Select the image to view it at full size.</figcaption>
       </figure>
       <p>A link to the live app will be added soon.</p>
 
-      <h2>What I found</h2>
+      <h2>Findings</h2>
       <p>Forest within 250 meters of new development gained 0.111 in EVI between spring 2021 and spring 2026. All other forest gained 0.134. The difference is -0.023, so both groups gained greenness, and forest near new development gained slightly less than the control forest.</p>
 
       <h2>Limitations</h2>
-      <p>This is a comparison of two groups, not an experiment, so the result shows an association rather than a cause. Dynamic World does not separate types of forest or types of development, which could affect the EVI values. Five years may be too short a period to capture large changes in forest health. The analysis also compares average EVI for each group, which can hide smaller local differences.</p>
+      <ol>
+        <li>As this is a comparison of two groups, the result shows an association rather than a cause.</li>
+        <li>Dynamic World does not separate types of forest or types of development, which could affect the EVI values.</li>
+        <li>Five years may be too short a period to capture large changes in forest health.</li>
+        <li>The analysis also compares average EVI for each group, which can hide smaller local differences.</li>
+      </ol>
 
-      <h2>The public comment</h2>
+      <h2>Public comment</h2>
       <p>My partner and I submitted a public comment to the Orange County Planning and Inspections team on the Land Use Plan 2050, which will guide growth and conservation in the county through 2050. The plan is the basis for budgeting decisions, zoning ordinance updates, and infrastructure investments, and the county was still accepting feedback before it passes.</p>
-      <p>The comment reported our finding: forest within 250 meters of new development gained greenness between 2021 and 2026, slightly less than other forest, and we found no sign of a significant decline in forest health around new development. Based on that, we recommended that the county continue to monitor newly developed areas and keep enforcing existing environmental regulations, such as erosion and sediment control and air and waste pollution management. We also described the limitations above so staff could judge how far the result can be used.</p>
+      <p>The comment reported our finding: forest within 250 meters of new development gained greenness between 2021 and 2026, slightly less than other forest, and we found no sign of a significant decline in forest health around new development. Based on that, we recommended that the county continue to monitor newly developed areas and keep enforcing existing environmental regulations. We also described the limitations above so staff could judge how far the result can be used.</p>
       <p>This matters because a county planning team can use the comment and the app as evidence during plan review. The app gives staff a repeatable baseline they can update as new imagery becomes available, and the method can be applied to other counties.</p>
     </div>
   </div>
